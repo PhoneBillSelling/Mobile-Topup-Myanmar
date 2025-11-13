@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Top Up Myanmar - မိုဘိုင်းငွေဖြည့်ဝန်ဆောင်မှု</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Pyidaungsu', 'Myanmar3', sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Floating Background Elements */
+        .bg-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(106, 17, 203, 0.1);
+            z-index: -1;
+        }
+        
+        .bg-bubble-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -100px;
+        }
+        
+        .bg-bubble-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+        
+        /* Service Selection */
+        .service-selection {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .service-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .service-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+        }
+        
+        /* Step Indicator */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step-indicator:before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .step {
+            background-color: #e9ecef;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .step.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .step.completed {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6c757d;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e1e5ee;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(106, 17, 203, 0.15);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #495057;
+        }
+        
+        /* Operator Buttons */
+        .operator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .operator-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .operator-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .operator-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .operator-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .operator-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .mpt { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+        }
+        
+        .atom { 
+            background: linear-gradient(135deg, #4ecdc4 0%, #6de0d7 100%);
+            color: white;
+        }
+        
+        .u9 { 
+            background: linear-gradient(135deg, #45b7d1 0%, #6ac9e8 100%);
+            color: white;
+        }
+        
+        .mytel { 
+            background: linear-gradient(135deg, #96ceb4 0%, #b5e3cc 100%);
+            color: white;
+        }
+        
+        /* Fee Calculator */
+        .fee-calculator {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .checkbox-container input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Receipt Styles */
+        .receipt {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .receipt::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .receipt-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        
+        .receipt-item:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--warning);
+            margin: 20px 0;
+        }
+        
+        /* QR Code Styles */
+        .qr-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .qr-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 15px;
+            max-height: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Alert Styles */
+        .alert-custom {
+            border-radius: 15px;
+            padding: 15px 20px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* Thank You Message */
+        .thank-you-message {
+            background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 2rem 0;
+            display: none;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thank-you-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .thank-you-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Button Styles */
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        
+        .btn-custom-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+            color: white;
+        }
+        
+        .btn-custom-success {
+            background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-custom-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+            color: white;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            border-left: 4px solid var(--success);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: var(--success);
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .operator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
+            }
+            
+            .header {
+                padding: 1.5rem 0;
+            }
+            
+            .form-container, .receipt {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-bubble bg-bubble-1"></div>
+    <div class="bg-bubble bg-bubble-2"></div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <strong id="notification-title">Success!</strong>
+            <div id="notification-message">Your action was completed successfully.</div>
+        </div>
+    </div>
+    
+    <!-- ခေါင်းစဉ်ပိုင်း -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h1>Mobile Top Up Myanmar</h1>
+            <p class="lead">မြန်မာနိုင်ငံအတွင်း မိုဘိုင်းငွေဖြည့်ဝန်ဆောင်မှု</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ဝန်ဆောင်မှုရွေးချယ်ရန် ပိုင်း -->
+        <div class="form-container fade-in" id="serviceSelectionSection">
+            <h3 class="form-title">ဝန်ဆောင်မှု ရွေးချယ်ပါ</h3>
+            <div class="service-selection">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4>Topup ဖြည့်ရန်</h4>
+                            <p>သင့်ဖုန်းနံပါတ်အား ငွေဖြည့်သွင်းလိုပါက ဤဝန်ဆောင်မှုကို ရွေးချယ်ပါ</p>
+                            <button class="service-btn" onclick="selectService('topup')">
+                                <i class="fas fa-arrow-right me-2"></i> ဆက်သွားမည်
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h4>KBZPay ရယူရန်</h4>
+                            <p>KBZPay အကောင့်သို့ ငွေဖြည့်သွင်းလိုပါက ဤဝန်ဆောင်မှုကို ရွေးချယ်ပါ</p>
+                            <button class="service-btn" onclick="selectService('kpay')">
+                                <i class="fas fa-arrow-right me-2"></i> ဆက်သွားမည်
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- အဆင့်ပြပိုင်း -->
+        <div class="step-indicator" id="stepIndicator" style="display: none;">
+            <div class="step active" id="step1">
+                1
+                <div class="step-label">ဝန်ဆောင်မှုရွေးချယ်ရန်</div>
+            </div>
+            <div class="step" id="step2">
+                2
+                <div class="step-label">အချက်အလက်ဖြည့်ရန်</div>
+            </div>
+            <div class="step" id="step3">
+                3
+                <div class="step-label">ငွေဖြည့်ရန်</div>
+            </div>
+        </div>
+
+        <!-- Operator ရွေးချယ်ရန် ပိုင်း -->
+        <div class="form-container" id="operatorSection" style="display: none;">
+            <h3 class="form-title">ဝန်ဆောင်မှု ရွေးချယ်ပါ</h3>
+            <div class="operator-grid">
+                <button class="operator-btn mpt" onclick="selectOperator('MPT')">
+                    <div class="operator-icon">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div>MPT</div>
+                </button>
+                <button class="operator-btn atom" onclick="selectOperator('ATOM')">
+                    <div class="operator-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>ATOM</div>
+                </button>
+                <button class="operator-btn u9" onclick="selectOperator('U9')">
+                    <div class="operator-icon">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <div>U9</div>
+                </button>
+                <button class="operator-btn mytel" onclick="selectOperator('MYTEL')">
+                    <div class="operator-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div>MYTEL</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- KBZPay အချက်အလက်ဖြည့်ရန် ပိုင်း -->
+        <div class="form-container" id="kpayFormSection" style="display: none;">
+            <h3 class="form-title">KBZPay အချက်အလက်များ ဖြည့်သွင်းပါ</h3>
+            <form id="kpayForm">
+                <div class="mb-4">
+                    <label for="kpayName" class="form-label">နာမည်</label>
+                    <input type="text" class="form-control" id="kpayName" placeholder="သင့်နာမည်ကို ရိုက်ထည့်ပါ" required>
+                </div>
+                <div class="mb-4">
+                    <label for="kpayAccount" class="form-label">ငွေပေးသွင်းမည့် Payment နာမည်</label>
+                    <input type="text" class="form-control" id="kpayAccount" placeholder="KBZPay, WavePay, CB Pay, etc..." required>
+                </div>
+                <div class="mb-4">
+                    <label for="kpayAmount" class="form-label">ငွေပမာဏ</label>
+                    <input type="number" class="form-control" id="kpayAmount" min="1" max="800000" placeholder="ငွေပမာဏ ရိုက်ထည့်ပါ" required oninput="calculateFee()">
+                </div>
+                
+                <div class="fee-calculator">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="agreeFee" required>
+                        <label for="agreeFee">ငွေလဲလှယ်ရာတွင် ကျသင့်မည့် ငွေပမာဏကို လက်ခံပါမည်</label>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p><strong>ကျသင့်ငွေပမာဏ:</strong> <span id="feeAmount">0</span> ကျပ်</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>ရရှိမည့်ငွေပမာဏ:</strong> <span id="netAmount">0</span> ကျပ်</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-custom btn-custom-primary w-100 mt-4" onclick="validateKPayForm()">
+                    <i class="fas fa-arrow-right me-2"></i> ဆက်သွားမည်
+                </button>
+            </form>
+        </div>
+
+        <!-- အချက်အလက်ဖြည့်ရန် ပိုင်း -->
+        <div class="form-container" id="formSection" style="display: none;">
+            <h3 class="form-title">အချက်အလက်များ ဖြည့်သွင်းပါ</h3>
+            <form id="topUpForm">
+                <div class="mb-4">
+                    <label for="name" class="form-label">နာမည်</label>
+                    <input type="text" class="form-control" id="name" placeholder="သင့်နာမည်ကို ရိုက်ထည့်ပါ" required>
+                </div>
+                <div class="mb-4">
+                    <label for="phone" class="form-label">ငွေဖြည့်မည့် ဖုန်းနံပါတ်</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="ဖုန်းနံပါတ် ရိုက်ထည့်ပါ" required>
+                </div>
+                <div class="mb-4">
+                    <label for="viber" class="form-label">ဆက်သွယ်ရန် Viber ဖုန်းနံပါတ်</label>
+                    <input type="tel" class="form-control" id="viber" placeholder="Viber ဖုန်းနံပါတ် ရိုက်ထည့်ပါ" required>
+                </div>
+                <div class="mb-4">
+                    <label for="amount" class="form-label">ငွေပမာဏ (အများဆုံး ၁၀,၀၀၀ ကျပ်)</label>
+                    <input type="number" class="form-control" id="amount" min="100" max="10000" placeholder="ငွေပမာဏ ရိုက်ထည့်ပါ" required>
+                    <div class="form-text mt-2">
+                        <i class="fas fa-info-circle me-1"></i> ကျေးဇူးပြု၍ ၁၀,၀၀၀ ကျပ်ထက် မကျော်ပါနှင့်
+                    </div>
+                </div>
+                <button type="button" class="btn btn-custom btn-custom-primary w-100" onclick="validateForm()">
+                    <i class="fas fa-arrow-right me-2"></i> ဆက်လက်ဆောင်ရွက်ရန်
+                </button>
+            </form>
+        </div>
+
+        <!-- ပြေစာစလစ် ပြပိုင်း -->
+        <div class="receipt" id="receiptSection">
+            <h3 class="form-title">ငွေဖြည့်မည့် အချက်အလက်များ</h3>
+            <div class="receipt-content">
+                <div id="receiptContent"></div>
+            </div>
+            <div class="highlight">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>အရေးကြီးမှတ်ချက်:</strong> ကျေးဇူးပြု၍ ဤစလစ်ကို Screenshot ရယူထားပါ။
+            </div>
+            <button type="button" class="btn btn-custom btn-custom-success w-100" onclick="showQRCode()">
+                <i class="fas fa-check me-2"></i> OK
+            </button>
+        </div>
+
+        <!-- KBZPay ပြေစာစလစ် ပြပိုင်း -->
+        <div class="receipt" id="kpayReceiptSection">
+            <h3 class="form-title">KBZPay အချက်အလက်များ</h3>
+            <div class="receipt-content">
+                <div id="kpayReceiptContent"></div>
+            </div>
+            <div class="highlight">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>အရေးကြီးမှတ်ချက်:</strong> ကျေးဇူးပြု၍ ဤစလစ်ကို Screenshot ရယူထားပါ။ သေချာပါက ဆက်သွားမည်ကို နှိပ်ပါ။
+            </div>
+            <button type="button" class="btn btn-custom btn-custom-success w-100" onclick="showKPayQRCode()">
+                <i class="fas fa-arrow-right me-2"></i> ဆက်သွားမည်
+            </button>
+        </div>
+
+        <!-- MMQR ပြပိုင်း -->
+        <div class="receipt" id="qrSection">
+            <h3 class="form-title">ငွေပေးချေရန် QR Code</h3>
+            <div class="qr-container">
+                <img src="https://i.ibb.co/fYctswyd/MMQR-Citizen-Pay-U-THAN-HTAY.jpg" alt="MMQR-Citizen-Pay-U-THAN-HTAY" class="qr-image">
+            </div>
+            <div class="highlight">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>အရေးကြီးမှတ်ချက်:</strong> MMQR ကို Screenshot ရယူရန် အရေးကြီးပါသည်။
+            </div>
+            <div class="alert alert-info alert-custom mt-4">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>ငွေချေပြီးပါက:</strong> Viber နံပါတ် <strong>09894891046</strong> သို့ စလစ် Screenshot ပုံနှင့် ငွေလွှဲပြီးကြောင်း Application မှ ပြေစာနှင့်အတူ ပို့ပေးရန် လိုအပ်ပါသည်။
+            </div>
+            <div class="btn-container mt-4">
+                <button type="button" class="btn btn-custom btn-custom-primary w-100" onclick="showThankYou()">
+                    <i class="fas fa-check me-2"></i> OK
+                </button>
+            </div>
+        </div>
+
+        <!-- KBZPay MMQR ပြပိုင်း -->
+        <div class="receipt" id="kpayQrSection">
+            <h3 class="form-title">KBZPay ငွေပေးချေရန် QR Code</h3>
+            <div class="qr-container">
+                <img src="https://i.ibb.co/Jj3M0Dpr/MMQR-HTAY-U-THAN-HTAY.jpg" alt="MMQR-HTAY-U-THAN-HTAY" class="qr-image">
+            </div>
+            <div class="highlight">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>အရေးကြီးမှတ်ချက်:</strong> MMQR Code ကို Screenshot ရယူထားပါ။
+            </div>
+            <div class="alert alert-info alert-custom mt-4">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>ငွေချေပြီးပါက:</strong> Viber - 09894891046 ကို စလစ်ပြေစာနှင့်အတူ ငွေပေးချေပြီးကြောင်း ပြေစာကို ပေးပို့ရမည်။
+            </div>
+            <div class="btn-container mt-4">
+                <button type="button" class="btn btn-custom btn-custom-primary w-100" onclick="showThankYou()">
+                    <i class="fas fa-check me-2"></i> OK
+                </button>
+            </div>
+        </div>
+
+        <!-- ကျေးဇူးတင်စကား ပိုင်း -->
+        <div class="thank-you-message" id="thankYouSection">
+            <div class="thank-you-content">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle fa-4x mb-3"></i>
+                </div>
+                <h3>ကျေးဇူးတင်ပါသည်!</h3>
+                <p class="mb-3">ငွေပေးသွင်းသည့်အတွက် ကျေးဇူးတင်ပါသည်။</p>
+                <p>နောက်တကြိမ်လာရောက် ငွေပေးချေ ဝန်ဆောင်မှု ရယူနိုင်ရန်အတွက် ဖိတ်ခေါ်ပါသည်။</p>
+                <button type="button" class="btn btn-light mt-4" onclick="resetToHome()">
+                    <i class="fas fa-redo me-2"></i> အသစ်ထပ်မံလုပ်ဆောင်ရန်
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedOperator = '';
+        let isKBZPay = false;
+        let selectedService = '';
+        
+        // Show notification
+        function showNotification(title, message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            // Change color based on type
+            if (type === 'error') {
+                notification.style.borderLeftColor = 'var(--danger)';
+                document.querySelector('.notification-icon i').className = 'fas fa-exclamation-circle';
+                document.querySelector('.notification-icon i').style.color = 'var(--danger)';
+            } else {
+                notification.style.borderLeftColor = 'var(--success)';
+                document.querySelector('.notification-icon i').className = 'fas fa-check-circle';
+                document.querySelector('.notification-icon i').style.color = 'var(--success)';
+            }
+            
+            notification.classList.add('show');
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // ==================== SERVICE SELECTION FUNCTION ====================
+        function selectService(service) {
+            selectedService = service;
+            document.getElementById('serviceSelectionSection').style.display = 'none';
+            document.getElementById('stepIndicator').style.display = 'flex';
+            
+            if (service === 'topup') {
+                // Topup ဖြည့်ရန် ရွေးချယ်ပါက Operator ရွေးချယ်ရန် ပိုင်း ပြသမည်
+                document.getElementById('operatorSection').style.display = 'block';
+                showNotification('ဝန်ဆောင်မှု ရွေးချယ်ပြီးပါပြီ', 'ကျေးဇူးပြု၍ Operator ရွေးချယ်ပါ');
+            } else if (service === 'kpay') {
+                // KBZPay ရယူရန် ရွေးချယ်ပါက KBZPay အချက်အလက်ဖြည့်ရန် ပိုင်း ပြသမည်
+                isKBZPay = true;
+                document.getElementById('kpayFormSection').style.display = 'block';
+                
+                // အဆင့်ပြပိုင်း update
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step1').classList.add('completed');
+                document.getElementById('step2').classList.add('active');
+                showNotification('KBZPay ဝန်ဆောင်မှု', 'ကျေးဇူးပြု၍ KBZPay အချက်အလက်များ ဖြည့်သွင်းပါ');
+            }
+        }
+        
+        // ==================== DATA SAVING FUNCTIONS ====================
+        function saveTopUpData() {
+            const formData = {
+                operator: selectedOperator,
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                viber: document.getElementById('viber').value,
+                amount: document.getElementById('amount').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            let existingData = JSON.parse(localStorage.getItem('topUpData') || '[]');
+            existingData.push(formData);
+            localStorage.setItem('topUpData', JSON.stringify(existingData));
+            
+            console.log('Top Up Data Saved:', formData);
+        }
+
+        function saveKPayData() {
+            const amount = parseInt(document.getElementById('kpayAmount').value);
+            const formData = {
+                name: document.getElementById('kpayName').value,
+                account: document.getElementById('kpayAccount').value,
+                amount: amount,
+                timestamp: new Date().toISOString()
+            };
+            
+            let existingData = JSON.parse(localStorage.getItem('kpayData') || '[]');
+            existingData.push(formData);
+            localStorage.setItem('kpayData', JSON.stringify(existingData));
+            
+            console.log('KBZPay Data Saved:', formData);
+        }
+
+        // ==================== ORIGINAL FUNCTIONS ====================
+        // Operator ရွေးချယ်ခြင်း
+        function selectOperator(operator) {
+            selectedOperator = operator;
+            isKBZPay = false;
+            document.getElementById('operatorSection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'block';
+            
+            // အဆင့်ပြပိုင်း update
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step1').classList.add('completed');
+            document.getElementById('step2').classList.add('active');
+            showNotification('Operator ရွေးချယ်ပြီးပါပြီ', `${operator} အတွက် အချက်အလက်များ ဖြည့်သွင်းပါ`);
+        }
+        
+        // KBZPay အတွက် ငွေကြေးတွက်ချက်ခြင်း
+        function calculateFee() {
+            const amount = parseInt(document.getElementById('kpayAmount').value) || 0;
+            let fee = 0;
+            
+            if (amount >= 1 && amount <= 100000) {
+                fee = 500;
+            } else if (amount > 100000 && amount <= 300000) {
+                fee = 1000;
+            } else if (amount > 300000 && amount <= 500000) {
+                fee = 1500;
+            } else if (amount > 500000 && amount <= 800000) {
+                fee = 2000;
+            }
+            
+            document.getElementById('feeAmount').textContent = fee.toLocaleString();
+            document.getElementById('netAmount').textContent = (amount - fee).toLocaleString();
+        }
+        
+        // KBZPay Form စစ်ဆေးခြင်း
+        function validateKPayForm() {
+            const name = document.getElementById('kpayName').value;
+            const account = document.getElementById('kpayAccount').value;
+            const amount = parseInt(document.getElementById('kpayAmount').value);
+            const agreeFee = document.getElementById('agreeFee').checked;
+            
+            if (!name || !account || !amount) {
+                showNotification('အချက်အလက်မပြည့်စုံပါ', 'ကျေးဇူးပြု၍ အချက်အလက်အားလုံး ဖြည့်သွင်းပါ', 'error');
+                return;
+            }
+            
+            if (!agreeFee) {
+                showNotification('သဘောတူညီချက် လိုအပ်ပါသည်', 'ကျေးဇူးပြု၍ ငွေလဲလှယ်ရာတွင် ကျသင့်မည့် ငွေပမာဏကို လက်ခံကြောင်း အမှန်ခြစ်ပေးပါ', 'error');
+                return;
+            }
+            
+            if (amount < 1 || amount > 800000) {
+                showNotification('ငွေပမာဏ မမှန်ကန်ပါ', 'ကျေးဇူးပြု၍ ၁ ကျပ်မှ ၈၀၀,၀၀၀ ကျပ်အတွင်း ငွေပမာဏ ထည့်သွင်းပါ', 'error');
+                return;
+            }
+            
+            // Data သိမ်းဆည်းခြင်း
+            saveKPayData();
+            
+            // ပြေစာစလစ် ပြင်ဆင်ခြင်း
+            const receiptContent = document.getElementById('kpayReceiptContent');
+            const fee = calculateFeeAmount(amount);
+            
+            receiptContent.innerHTML = `
+                <div class="receipt-item">
+                    <span>ဝန်ဆောင်မှု:</span>
+                    <span><strong>KBZPay</strong></span>
+                </div>
+                <div class="receipt-item">
+                    <span>နာမည်:</span>
+                    <span><strong>${name}</strong></span>
+                </div>
+                <div class="receipt-item">
+                    <span>ငွေပေးသွင်းမည့် Payment နာမည်:</span>
+                    <span><strong>${account}</strong></span>
+                </div>
+                <div class="receipt-item">
+                    <span>ငွေပမာဏ:</span>
+                    <span><strong>${amount.toLocaleString()} ကျပ်</strong></span>
+                </div>
+                <div class="receipt-item">
+                    <span>ကျသင့်ငွေပမာဏ:</span>
+                    <span><strong>${fee.toLocaleString()} ကျပ်</strong></span>
+                </div>
+                <div class="receipt-item">
+                    <span>ရရှိမည့်ငွေပမာဏ:</span>
+                    <span><strong class="text-success">${(amount - fee).toLocaleString()} ကျပ်</strong></span>
+                </div>
+            `;
+            
+            // ပြေစာစလစ် ပြသခြင်း
+            document.getElementById('kpayFormSection').style.display = 'none';
+            document.getElementById('kpayReceiptSection').style.display = 'block';
+            
+            // အဆင့်ပြပိုင်း update
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step2').classList.add('completed');
+            document.getElementById('step3').classList.add('active');
+            showNotification('အချက်အလက်များ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ', 'ကျေးဇူးပြု၍ ပြေစာစလစ်ကို Screenshot ရယူပါ');
+        }
+        
+        // ကျသင့်ငွေတွက်ချက်ခြင်း
+        function calculateFeeAmount(amount) {
+            if (amount >= 1 && amount <= 100000) {
+                return 500;
+            } else if (amount > 100000 && amount <= 300000) {
+                return 1000;
+            } else if (amount > 300000 && amount <= 500000) {
+                return 1500;
+            } else if (amount > 500000 && amount <= 800000) {
+                return 2000;
+            }
+            return 0;
+        }
+        
+        // Form စစ်ဆေးခြင်း
+        function validateForm() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const viber = document.getElementById('viber').value;
+            const amount = parseInt(document.getElementById('amount').value);
+            
+            // ငွေပမာဏ စစ်ဆေးခြင်း
+            if (amount > 10000) {
+                showNotification('ငွေပမာဏ မှားယွင်းနေပါသည်', 'ကျေးဇူးပြု၍ ၁၀,၀၀၀ ကျပ်ထက် မကျော်ပါနှင့်', 'error');
+                return;
+            }
+            
+            // အချက်အလက်အားလုံး ဖြည့်ပြီးပါက
+            if (name && phone && viber && amount) {
+                // Data သိမ်းဆည်းခြင်း
+                saveTopUpData();
+                
+                // ပြေစာစလစ် ပြင်ဆင်ခြင်း
+                const receiptContent = document.getElementById('receiptContent');
+                receiptContent.innerHTML = `
+                    <div class="receipt-item">
+                        <span>Operator:</span>
+                        <span><strong>${selectedOperator}</strong></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>နာမည်:</span>
+                        <span><strong>${name}</strong></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>ငွေဖြည့်မည့် ဖုန်းနံပါတ်:</span>
+                        <span><strong>${phone}</strong></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>Viber ဖုန်းနံပါတ်:</span>
+                        <span><strong>${viber}</strong></span>
+                    </div>
+                    <div class="receipt-item">
+                        <span>ငွေပမာဏ:</span>
+                        <span><strong>${amount} ကျပ်</strong></span>
+                    </div>
+                `;
+                
+                // ပြေစာစလစ် ပြသခြင်း
+                document.getElementById('formSection').style.display = 'none';
+                document.getElementById('receiptSection').style.display = 'block';
+                
+                // အဆင့်ပြပိုင်း update
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step2').classList.add('completed');
+                document.getElementById('step3').classList.add('active');
+                showNotification('အချက်အလက်များ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ', 'ကျေးဇူးပြု၍ ပြေစာစလစ်ကို Screenshot ရယူပါ');
+            } else {
+                showNotification('အချက်အလက်မပြည့်စုံပါ', 'ကျေးဇူးပြု၍ အချက်အလက်အားလုံး ဖြည့်သွင်းပါ', 'error');
+            }
+        }
+        
+        // QR Code ပြသခြင်း
+        function showQRCode() {
+            document.getElementById('receiptSection').style.display = 'none';
+            document.getElementById('qrSection').style.display = 'block';
+            showNotification('QR Code ကို Screenshot ရယူပါ', 'ကျေးဇူးပြု၍ MMQR Code ကို Screenshot ရယူပြီး ငွေပေးချေပါ');
+        }
+        
+        // KBZPay QR Code ပြသခြင်း
+        function showKPayQRCode() {
+            document.getElementById('kpayReceiptSection').style.display = 'none';
+            document.getElementById('kpayQrSection').style.display = 'block';
+            showNotification('KBZPay QR Code ကို Screenshot ရယူပါ', 'ကျေးဇူးပြု၍ KBZPay MMQR Code ကို Screenshot ရယူပြီး ငွေပေးချေပါ');
+        }
+        
+        // ကျေးဇူးတင်စကား ပြသခြင်း
+        function showThankYou() {
+            document.getElementById('qrSection').style.display = 'none';
+            document.getElementById('kpayQrSection').style.display = 'none';
+            document.getElementById('thankYouSection').style.display = 'block';
+            showNotification('ကျေးဇူးတင်ပါသည်', 'ငွေပေးသွင်းသည့်အတွက် ကျေးဇူးတင်ပါသည်');
+        }
+        
+        // ပထမစာမျက်နှာသို့ ပြန်သွားခြင်း
+        function resetToHome() {
+            // စာရင်းအားလုံးကို ရှင်းလင်းခြင်း
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('viber').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('kpayName').value = '';
+            document.getElementById('kpayAccount').value = '';
+            document.getElementById('kpayAmount').value = '';
+            document.getElementById('agreeFee').checked = false;
+            document.getElementById('feeAmount').textContent = '0';
+            document.getElementById('netAmount').textContent = '0';
+            
+            // စာမျက်နှာအားလုံးကို ဝှက်ခြင်း
+            document.getElementById('serviceSelectionSection').style.display = 'block';
+            document.getElementById('stepIndicator').style.display = 'none';
+            document.getElementById('operatorSection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('kpayFormSection').style.display = 'none';
+            document.getElementById('receiptSection').style.display = 'none';
+            document.getElementById('kpayReceiptSection').style.display = 'none';
+            document.getElementById('qrSection').style.display = 'none';
+            document.getElementById('kpayQrSection').style.display = 'none';
+            document.getElementById('thankYouSection').style.display = 'none';
+            
+            // အဆင့်ပြပိုင်း reset
+            document.getElementById('step1').classList.remove('completed');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('step2').classList.remove('active', 'completed');
+            document.getElementById('step3').classList.remove('active', 'completed');
+            
+            // ရွေးချယ်မှုများကို reset
+            selectedOperator = '';
+            isKBZPay = false;
+            selectedService = '';
+            
+            // စာမျက်နှာအစသို့ ပြန်သွားခြင်း
+            window.scrollTo(0, 0);
+            showNotification('စာမျက်နှာ Reset ပြုလုပ်ပြီးပါပြီ', 'ကျေးဇူးပြု၍ ဝန်ဆောင်မှုအသစ်တစ်ခု ရွေးချယ်ပါ');
+        }
+    </script>
+</body>
+</html>
